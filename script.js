@@ -119,13 +119,13 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('welcome-message').textContent = `Welcome, ${currentUser.name}`;
         document.getElementById('email-display').textContent = currentUser.email;
         document.getElementById('balance-display').textContent = `$${currentUser.balance.toFixed(2)}`;
-        await populateRecipientDropdown();
+        await populateRecipientDatalist();
     }
     
-    // --- Populate Recipient Dropdown ---
-    async function populateRecipientDropdown() {
-        const select = document.getElementById('transfer-recipient-select');
-        select.innerHTML = '<option value="">Select a recipient...</option>';
+    // --- Populate Recipient Datalist ---
+    async function populateRecipientDatalist() {
+        const datalist = document.getElementById('recipient-list');
+        datalist.innerHTML = '';
         try {
             const response = await fetch(`${API_URL}/admin/users`);
             const users = await response.json();
@@ -134,8 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (name !== currentUser.name) {
                         const option = document.createElement('option');
                         option.value = name;
-                        option.textContent = name;
-                        select.appendChild(option);
+                        datalist.appendChild(option);
                     }
                 }
             }
@@ -159,11 +158,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Bank Transfer ---
     document.getElementById('transfer-btn').addEventListener('click', async (e) => {
-        const recipientName = document.getElementById('transfer-recipient-select').value;
+        const recipientName = document.getElementById('transfer-recipient-input').value;
         const amount = document.getElementById('transfer-amount').value;
         const pin = document.getElementById('transfer-pin').value;
         if(!recipientName) {
-            showResponse(document.getElementById('dashboard-response'), 'Please select a recipient.', true);
+            showResponse(document.getElementById('dashboard-response'), 'Please enter a recipient.', true);
             return;
         }
         await handleFetch(e.target, `${API_URL}/bank-transfer`,
@@ -175,6 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 showResponse(document.getElementById('dashboard-response'), data.message);
                 document.getElementById('transfer-amount').value = '';
                 document.getElementById('transfer-pin').value = '';
+                document.getElementById('transfer-recipient-input').value = '';
             }
         );
     });

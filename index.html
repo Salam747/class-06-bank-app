@@ -76,7 +76,8 @@
                         </div>
                         <div class="action-card">
                             <h3>Transfer Money</h3>
-                            <select id="transfer-recipient-select" class="recipient-select"></select>
+                            <input type="text" id="transfer-recipient-input" class="recipient-select" placeholder="Recipient's Name" list="recipient-list">
+                            <datalist id="recipient-list"></datalist>
                             <input type="number" id="transfer-amount" placeholder="Amount">
                             <div class="pin-wrapper">
                                 <input type="password" id="transfer-pin" placeholder="Confirm Your PIN">
