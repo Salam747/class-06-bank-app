@@ -1,0 +1,1 @@
+This project   use python + Fastapi. All endpoints should be REST API. user will have name, pin-number and bank-balance. we need three endpoints: /authenticate, /deposit, /bank-transfer. Use an in-memory dictionary to store users. Always returns JSON responses.

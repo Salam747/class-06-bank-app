@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سلام ڈیجیٹل بینک</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+        <header class="app-header">
+            <h1 class="bank-title">سلام ڈیجیٹل بینک</h1>
+        </header>
+
+        <main id="main-content">
+            <!-- Login Form -->
+            <div id="login-view" class="view">
+                <div class="glass-card form-card">
+                    <h2>Login</h2>
+                    <p>Access your account securely.</p>
+                    <input type="text" id="login-identifier" placeholder="Email or Name">
+                    <div class="pin-wrapper">
+                        <input type="password" id="login-pin" placeholder="PIN">
+                        <button class="pin-toggle" data-target="login-pin">Show</button>
+                    </div>
+                    <button id="login-btn" class="btn">Login</button>
+                    <div id="login-response" class="response-area hidden"></div>
+                    <div class="toggle-links">
+                        <a id="show-signup-link" class="toggle-link">Don't have an account? Sign Up</a>
+                        <a id="show-admin-link" class="toggle-link">Admin Dashboard</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signup-view" class="view hidden">
+                 <div class="glass-card form-card">
+                    <h2>Create Account</h2>
+                    <p>Join us in just a few steps.</p>
+                    <input type="text" id="signup-name" placeholder="Full Name">
+                    <input type="email" id="signup-email" placeholder="Email Address">
+                    <div class="pin-wrapper">
+                        <input type="password" id="signup-pin" placeholder="Choose a PIN">
+                        <button class="pin-toggle" data-target="signup-pin">Show</button>
+                    </div>
+                    <button id="signup-btn" class="btn">Sign Up</button>
+                    <div id="signup-response" class="response-area hidden"></div>
+                    <div class="toggle-links">
+                        <a id="show-login-link-from-signup" class="toggle-link">Already have an account? Login</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Dashboard -->
+            <div id="dashboard-view" class="view hidden">
+                <div class="glass-card">
+                    <div class="dashboard-header">
+                        <div class="user-info">
+                            <h2 id="welcome-message"></h2>
+                            <span id="email-display"></span>
+                        </div>
+                        <button id="logout-btn" class="btn">Logout</button>
+                    </div>
+                    <div class="balance-card">
+                        <span>Current Balance</span>
+                        <h3 id="balance-display">$0.00</h3>
+                    </div>
+                    <div class="dashboard-actions">
+                        <div class="action-card">
+                            <h3>Deposit Funds</h3>
+                            <input type="number" id="deposit-amount" placeholder="Amount">
+                            <button id="deposit-btn" class="btn">Deposit</button>
+                        </div>
+                        <div class="action-card">
+                            <h3>Transfer Money</h3>
+                            <select id="transfer-recipient-select" class="recipient-select"></select>
+                            <input type="number" id="transfer-amount" placeholder="Amount">
+                            <div class="pin-wrapper">
+                                <input type="password" id="transfer-pin" placeholder="Confirm Your PIN">
+                                <button class="pin-toggle" data-target="transfer-pin">Show</button>
+                            </div>
+                            <button id="transfer-btn" class="btn">Transfer</button>
+                        </div>
+                    </div>
+                    <div id="dashboard-response" class="response-area hidden"></div>
+                </div>
+            </div>
+
+            <!-- Admin Dashboard -->
+            <div id="admin-view" class="view hidden">
+                 <div class="glass-card">
+                    <div class="dashboard-header">
+                        <h2>Admin Dashboard</h2>
+                         <a id="show-login-link-from-admin" class="toggle-link">Back to Login</a>
+                    </div>
+                    <p>A list of all registered users in the bank.</p>
+                    <div class="admin-table-container">
+                        <table id="admin-user-table">
+                            <thead>
+                                <tr>
+                                    <th>User Name</th>
+                                    <th>Email</th>
+                                    <th>Balance</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <button id="refresh-admin-data-btn" class="btn">Refresh Data</button>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="app-footer">
+            <p>&copy; 2025 سلام ڈیجیٹل بینک. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
